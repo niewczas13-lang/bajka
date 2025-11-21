@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Strefa Rodzica</title>
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="shortcut icon" href="favicon.ico">
+
+<meta name="theme-color" content="#9CAF88">
+<meta name="msapplication-navbutton-color" content="#9CAF88">
+<meta name="apple-mobile-web-app-status-bar-style" content="#9CAF88">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="baza.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { 'bajka-bg': '#FFF9F0', 'bajka-brown': '#5A4635', 'bajka-green': '#9CAF88' },
+                    fontFamily: { 'sans': ['"Baloo 2"', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-[#FFF9F0] text-[#5A4635] font-sans flex flex-col min-h-screen p-6">
+    
+    <nav class="max-w-5xl mx-auto w-full flex justify-between mb-6">
+        <a href="index.html" class="font-bold hover:text-[#9CAF88] transition flex items-center gap-2">
+            <i class="fa-solid fa-house"></i> Strona główna
+        </a>
+        <div class="font-bold flex items-center gap-2">
+            <i class="fa-solid fa-lock text-[#9CAF88]"></i> Strefa Rodzica
+        </div>
+    </nav>
+
+    <main class="flex-grow flex items-center justify-center relative w-full">
+        
+        <div id="login-screen" class="bg-white p-8 rounded-[2.5rem] shadow-xl text-center w-full max-w-md border-4 border-white">
+            <div class="text-5xl mb-4">🔐</div>
+            <h1 class="text-2xl font-bold mb-2">Podaj hasło grupy</h1>
+            <p class="text-sm opacity-60 mb-6">Wpisz hasło, które otrzymaliście na zebraniu</p>
+            <form onsubmit="checkPassword(event)" class="space-y-4">
+                <input type="password" id="pass-input" class="w-full bg-gray-100 p-4 rounded-2xl text-center outline-none focus:ring-2 ring-[#9CAF88] font-bold text-xl" placeholder="••••••">
+                <p id="error-msg" class="text-red-500 font-bold hidden animate-bounce">Nieprawidłowe hasło!</p>
+                <button class="w-full bg-[#9CAF88] text-white py-3 rounded-2xl font-bold hover:opacity-90 transition shadow-lg transform hover:-translate-y-1">Wejdź</button>
+            </form>
+        </div>
+
+        <div id="dashboard" class="hidden w-full max-w-5xl fade-in">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-8 border-b pb-4 border-gray-200 gap-4">
+                <div>
+                    <h1 class="text-3xl md:text-4xl font-bold text-[#5A4635]">Dzień dobry! 👋</h1>
+                    <p class="text-[#9CAF88] font-bold mt-1 text-lg bg-green-50 inline-block px-3 py-1 rounded-lg">
+                        Zalogowano jako: <span id="user-group-name">...</span>
+                    </p>
+                </div>
+                <button onclick="logout()" class="text-red-400 font-bold hover:text-red-600 transition bg-red-50 px-4 py-2 rounded-xl text-sm">
+                    <i class="fa-solid fa-power-off mr-2"></i> Wyloguj
+                </button>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white p-6 rounded-[2rem] shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-300 border-2 border-transparent hover:border-[#9CAF88]">
+                    <div class="text-3xl mb-3 bg-green-100 w-14 h-14 flex items-center justify-center rounded-2xl text-green-600"><i class="fa-solid fa-carrot"></i></div>
+                    <h3 class="text-xl font-bold">Jadłospis</h3>
+                    <a id="btn-menu" href="#" target="_blank" class="flex items-center justify-center gap-2 bg-[#9CAF88] text-white w-full py-3 rounded-xl font-bold hover:opacity-90 transition text-sm mt-4">Pobierz PDF</a>
+                </div>
+                
+                <div class="bg-white p-6 rounded-[2rem] shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-300 border-2 border-transparent hover:border-blue-300">
+                    <div class="text-3xl mb-3 bg-blue-100 w-14 h-14 flex items-center justify-center rounded-2xl text-blue-500"><i class="fa-solid fa-images"></i></div>
+                    <h3 class="text-xl font-bold">Galeria</h3>
+                    <a id="btn-galeria" href="#" target="_blank" class="flex items-center justify-center gap-2 bg-blue-400 text-white w-full py-3 rounded-xl font-bold hover:opacity-90 transition text-sm mt-4">Otwórz Dysk</a>
+                </div>
+
+                <div onclick="toggleCamera(true)" class="cursor-pointer bg-white p-6 rounded-[2rem] shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-300 border-2 border-transparent hover:border-red-400 group relative overflow-hidden">
+                    <div class="absolute top-4 right-4 flex items-center gap-1 bg-red-100 text-red-600 px-2 py-1 rounded-lg text-xs font-bold">
+                        <span class="w-2 h-2 bg-red-500 rounded-full animate-pulse"></span> LIVE
+                    </div>
+                    <div class="text-3xl mb-3 bg-red-50 w-14 h-14 flex items-center justify-center rounded-2xl text-red-500 group-hover:bg-red-500 group-hover:text-white transition"><i class="fa-solid fa-video"></i></div>
+                    <h3 class="text-xl font-bold">Kamera Grupy</h3>
+                    <p class="text-sm opacity-70 mt-1 mb-4">Podgląd tylko dla Twojej grupy.</p>
+                    <button class="w-full py-3 rounded-xl font-bold bg-red-50 text-red-500 group-hover:bg-red-500 group-hover:text-white transition text-sm">Oglądaj</button>
+                </div>
+
+                <div class="bg-white p-6 rounded-[2rem] shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-300 border-2 border-transparent hover:border-yellow-400 md:col-span-2 lg:col-span-1">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="text-2xl bg-yellow-100 w-10 h-10 flex items-center justify-center rounded-xl text-yellow-600"><i class="fa-solid fa-bullhorn"></i></div>
+                        <h3 class="text-xl font-bold">Ogłoszenia</h3>
+                    </div>
+                    <ul id="lista-ogloszen" class="text-sm space-y-3 opacity-80 pl-1"></ul>
+                </div>
+            </div>
+        </div>
+
+        <div id="camera-view" class="hidden w-full max-w-6xl fade-in">
+            <div class="flex items-center gap-4 mb-6">
+                <button onclick="toggleCamera(false)" class="bg-white hover:bg-gray-100 text-[#5A4635] px-4 py-2 rounded-xl font-bold transition flex items-center gap-2 shadow-sm">
+                    <i class="fa-solid fa-arrow-left"></i> Wróć
+                </button>
+                <h2 class="text-2xl font-bold flex items-center gap-2">Monitoring: <span id="cam-group-name" class="text-red-500">...</span></h2>
+            </div>
+            <div class="bg-black rounded-[2rem] aspect-video w-full shadow-2xl overflow-hidden relative group">
+                <div id="player-container" class="w-full h-full flex items-center justify-center text-white">
+                    <div id="camera-offline" class="text-center">
+                        <i class="fa-solid fa-video-slash text-6xl mb-4 opacity-50"></i>
+                        <h3 class="text-2xl font-bold">Kamera wyłączona</h3>
+                        <p class="opacity-60 mt-2">Transmisja w tej grupie jest teraz niedostępna.</p>
+                    </div>
+                    <iframe id="camera-iframe" class="hidden w-full h-full" src="" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        // --- LOGIKA LOGOWANIA I GRUP ---
+        
+        // Funkcja sprawdzająca hasło
+        function checkPassword(e) {
+            e.preventDefault();
+            const inputPass = document.getElementById('pass-input').value;
+            let foundGroup = null;
+
+            // 1. Przeszukujemy bazę grup
+            if (typeof DANE_ZLOBA !== 'undefined' && DANE_ZLOBA.grupy) {
+                for (const [key, groupData] of Object.entries(DANE_ZLOBA.grupy)) {
+                    if (inputPass === groupData.haslo) {
+                        foundGroup = key; // Znaleźliśmy grupę (np. 'misie')
+                        break;
+                    }
+                }
+            }
+
+            // 2. Decyzja
+            if (foundGroup) {
+                // Zapisz w pamięci przeglądarki, która to grupa
+                sessionStorage.setItem('logged_group', foundGroup);
+                showDashboard(foundGroup);
+            } else {
+                document.getElementById('error-msg').classList.remove('hidden');
+            }
+        }
+
+        // --- INICJALIZACJA PANELU ---
+        function showDashboard(groupId) {
+            document.getElementById('login-screen').classList.add('hidden');
+            document.getElementById('dashboard').classList.remove('hidden');
+
+            // Pobierz dane grupy
+            const groupData = DANE_ZLOBA.grupy[groupId];
+
+            // Wstaw nazwę grupy w nagłówku
+            document.getElementById('user-group-name').innerText = groupData.nazwa;
+            document.getElementById('cam-group-name').innerText = groupData.nazwa;
+
+            // Załaduj wspólne linki
+            document.getElementById('btn-menu').href = DANE_ZLOBA.jadlospis_link;
+            document.getElementById('btn-galeria').href = DANE_ZLOBA.zdjecia_link;
+
+            // Załaduj ogłoszenia
+            const lista = document.getElementById('lista-ogloszen');
+            lista.innerHTML = "";
+            DANE_ZLOBA.ogloszenia.forEach(og => {
+                const li = document.createElement('li');
+                li.className = "flex gap-2 items-start";
+                li.innerHTML = `<i class="fa-solid fa-caret-right text-[#9CAF88] mt-1"></i> <span>${og}</span>`;
+                lista.appendChild(li);
+            });
+        }
+
+        // --- OBSŁUGA KAMERY ---
+        function toggleCamera(show) {
+            const dashboard = document.getElementById('dashboard');
+            const cameraView = document.getElementById('camera-view');
+            const iframe = document.getElementById('camera-iframe');
+            const offline = document.getElementById('camera-offline');
+
+            if (show) {
+                // Pobierz ID zalogowanej grupy
+                const groupId = sessionStorage.getItem('logged_group');
+                const groupData = DANE_ZLOBA.grupy[groupId];
+
+                dashboard.classList.add('hidden');
+                cameraView.classList.remove('hidden');
+
+                // Sprawdź status kamery TEJ KONKRETNEJ GRUPY
+                if (groupData.status === 'online') {
+                    iframe.src = groupData.kamera_src;
+                    iframe.classList.remove('hidden');
+                    offline.classList.add('hidden');
+                } else {
+                    iframe.classList.add('hidden');
+                    offline.classList.remove('hidden');
+                }
+            } else {
+                dashboard.classList.remove('hidden');
+                cameraView.classList.add('hidden');
+                iframe.src = ""; // Stop stream
+            }
+        }
+
+        // --- AUTO-LOGIN (Jeśli odświeżysz stronę) ---
+        const savedGroup = sessionStorage.getItem('logged_group');
+        if (savedGroup && DANE_ZLOBA.grupy[savedGroup]) {
+            showDashboard(savedGroup);
+        }
+
+        function logout() {
+            sessionStorage.removeItem('logged_group');
+            location.reload();
+        }
+    </script>
+
+    <style>
+        .fade-in { animation: fadeIn 0.5s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</body>
+</html>

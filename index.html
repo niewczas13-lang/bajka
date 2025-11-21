@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="pl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Przystanek Bajka - Żłobek</title>
+    <meta name="description" content="Nowoczesny Żłobek Przystanek Bajka w [TWOJE MIASTO]. Rodzicielstwo bliskości, własna kuchnia, monitoring dla rodziców i język angielski. Rekrutacja trwa!">
+<meta name="keywords" content="żłobek [TWOJE MIASTO], opieka nad dzieckiem, prywatny żłobek, adaptacja, żłobek z monitoringiem">
+<meta name="author" content="Przystanek Bajka">
+
+<meta property="og:title" content="Przystanek Bajka - Najbezpieczniejszy żłobek w [MIASTO]">
+<meta property="og:description" content="Własna kuchnia, podgląd kamer dla rodziców i adaptacja bez płaczu. Zobacz naszą ofertę!">
+<meta property="og:image" content="https://twojadomena.pl/logo.jpg"> <meta property="og:url" content="https://twojadomena.pl">
+<meta property="og:type" content="website">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="shortcut icon" href="favicon.ico">
+
+<meta name="theme-color" content="#9CAF88">
+<meta name="msapplication-navbutton-color" content="#9CAF88">
+<meta name="apple-mobile-web-app-status-bar-style" content="#9CAF88">
+
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                colors: {
+                    'bajka-bg': '#FFF9F0',
+                    'bajka-brown': '#5A4635',
+                    'bajka-green': '#9CAF88',
+                    'bajka-accent': '#E8B49C',
+                    'bajka-light': '#FDFBF7',
+                },
+                fontFamily: {
+                    // TU ZMIANA. Zwróć uwagę na cudzysłowy: '"Baloo 2"'
+                    'sans': ['"Baloo 2"', 'cursive', 'sans-serif'],
+                },
+                    keyframes: {
+                        float: { '0%, 100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-20px)' } },
+                        drive: { '0%': { transform: 'translateY(0)' }, '100%': { transform: 'translateY(-2px)' } }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .dots-bg { background-image: radial-gradient(#E8B49C 2px, transparent 2px); background-size: 30px 30px; }
+    </style>
+</head>
+<body class="bg-bajka-bg text-bajka-brown font-sans antialiased overflow-x-hidden">
+
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-4 px-6">
+        <div class="max-w-7xl mx-auto flex justify-between items-center bg-white/90 backdrop-blur-md p-3 px-6 rounded-full shadow-sm border border-white/50">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-bus text-bajka-green text-2xl animate-drive"></i>
+                <span class="font-semibold text-xl tracking-wide hidden sm:block">Przystanek Bajka</span>
+            </div>
+            <div class="hidden md:flex gap-5 font-medium text-lg">
+                <a href="#start" class="hover:text-bajka-green transition">Start</a>
+                <a href="#o-nas" class="hover:text-bajka-green transition">O nas</a>
+                <a href="#wartosci" class="hover:text-bajka-green transition">Dlaczego my?</a>
+                <a href="#grupy" class="hover:text-bajka-green transition">Grupy</a>
+                <a href="#plan" class="hover:text-bajka-green transition">Plan</a>
+                <a href="#cena" class="hover:text-bajka-green transition">Cennik</a>
+                <a href="#galeria" class="hover:text-bajka-green transition">Galeria</a>
+                <a href="#kontakt" class="hover:text-bajka-green transition">Kontakt</a>
+            </div>
+            <a href="strefa.html" class="bg-bajka-green text-white px-5 py-2 rounded-full font-bold hover:bg-opacity-90 transition shadow-lg text-sm sm:text-base flex items-center gap-2">
+                Strefa Rodzica <i class="fa-solid fa-lock text-xs"></i>
+            </a>
+        </div>
+    </nav>
+
+    <section id="start" class="pt-36 pb-20 px-6 min-h-[90vh] flex items-center relative dots-bg">
+        <div class="absolute top-32 left-10 text-bajka-accent/20 text-6xl animate-float delay-1000 pointer-events-none">☁️</div>
+        <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+            <div class="space-y-8 reveal">
+                <div class="inline-flex items-center gap-2 bg-white px-4 py-2 rounded-full text-sm font-bold text-bajka-green shadow-sm border border-bajka-green/20">
+                    <span class="animate-pulse">🔴</span> Otwarcie już w lutym!
+                </div>
+                <h1 class="text-5xl md:text-7xl font-semibold leading-tight">
+                    Wsiadaj do świata <br>
+                    <span class="text-bajka-green relative inline-block">wyobraźni!</span>
+                </h1>
+                <p class="text-xl opacity-80 leading-relaxed max-w-lg">
+                    Przystanek Bajka to bezpieczna podróż w rozwoju Twojego dziecka. Bliskość, zabawa i spokój.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 pt-4">
+                    <a href="#kontakt" class="bg-bajka-brown text-white px-8 py-4 rounded-2xl font-bold text-lg shadow-xl hover:bg-opacity-90 transition transform hover:-translate-y-1 text-center">
+                        Rezerwuj miejsce
+                    </a>
+                </div>
+            </div>
+            <div class="relative reveal delay-200">
+                <div class="bg-white p-4 rounded-[3rem] shadow-2xl rotate-2 hover:rotate-0 transition duration-700 border-4 border-white">
+                    <img src="logo.jpg" alt="Logo" class="w-full rounded-[2.5rem] bg-bajka-bg object-cover">
+                </div>
+            </div>
+        </div>
+    </section>
+<div class="bg-[#5A4635] text-white py-6 px-6 text-center relative overflow-hidden">
+    <div class="absolute top-0 left-0 w-full h-full bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
+    
+    <div class="relative z-10 flex flex-col md:flex-row items-center justify-center gap-6 reveal">
+        <div>
+            <p class="text-[#9CAF88] font-bold uppercase tracking-widest text-xs mb-1">Wielkie Otwarcie</p>
+            <h3 class="text-2xl font-bold">Autobus rusza za:</h3>
+        </div>
+        
+        <div class="flex gap-4 text-center">
+            <div class="bg-white/10 backdrop-blur rounded-xl p-3 min-w-[70px]">
+                <span id="days" class="block text-3xl font-bold text-[#E8B49C]">00</span>
+                <span class="text-xs opacity-60">DNI</span>
+            </div>
+            <div class="bg-white/10 backdrop-blur rounded-xl p-3 min-w-[70px]">
+                <span id="hours" class="block text-3xl font-bold">00</span>
+                <span class="text-xs opacity-60">GODZ</span>
+            </div>
+        </div>
+    </div>
+
+<script>
+    // ZMIENIŁEM ROK NA 2026 ↓
+    const openingDate = new Date("Feb 1, 2026 07:00:00").getTime();
+
+    const x = setInterval(function() {
+        const now = new Date().getTime();
+        const distance = openingDate - now;
+
+        // Obliczenia matematyczne
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+
+        // Wyświetlanie
+        // Sprawdzamy, czy elementy istnieją, zanim wpiszemy (dla bezpieczeństwa)
+        if(document.getElementById("days")) {
+            document.getElementById("days").innerHTML = days;
+            document.getElementById("hours").innerHTML = hours;
+        }
+
+        // Co ma się stać jak czas minie
+        if (distance < 0) {
+            clearInterval(x);
+            if(document.getElementById("days")) {
+                document.getElementById("days").innerHTML = "00";
+                document.getElementById("hours").innerHTML = "00";
+            }
+        }
+    }, 1000);
+</script>
+</div>
+    <section id="o-nas" class="py-20 px-6 bg-white rounded-t-[4rem] shadow-[0_-20px_60px_rgba(0,0,0,0.03)]">
+        <div class="max-w-4xl mx-auto text-center reveal">
+            <h2 class="text-4xl font-semibold mb-6">Startujemy w pierwszą trasę! 🚌</h2>
+            <p class="text-lg text-gray-600 leading-loose">
+                Cześć! Przystanek Bajka to coś więcej niż żłobek. To wymarzone miejsce, stworzone z myślą o najmłodszych odkrywcach. 
+                Dopiero startujemy, co dla Was oznacza jedno – świeżość, nową energię i nasze 100% zaangażowania.
+            </p>
+        </div>
+    </section>
+
+<section id="wartosci" class="py-20 px-6 bg-bajka-green/10 relative overflow-hidden">
+    
+    <div class="absolute top-0 left-0 w-64 h-64 bg-white opacity-20 rounded-full -translate-x-1/2 -translate-y-1/2"></div>
+    <div class="absolute bottom-0 right-0 w-96 h-96 bg-white opacity-20 rounded-full translate-x-1/3 translate-y-1/3"></div>
+
+    <div class="max-w-6xl mx-auto relative z-10">
+        
+        <div class="text-center mb-16 reveal">
+            <span class="text-[#9CAF88] font-bold tracking-widest uppercase text-sm">Filary Przystanku Bajka</span>
+            <h2 class="text-4xl md:text-5xl font-bold mt-2 mb-6 text-[#5A4635]">Więcej niż opieka 🌟</h2>
+            <p class="opacity-70 max-w-2xl mx-auto text-lg">
+                Stworzyliśmy miejsce, które łączy domowe ciepło z profesjonalnym wsparciem rozwoju. Zobacz, co czeka na Twojego Malucha.
+            </p>
+        </div>
+        
+        <div class="grid md:grid-cols-3 gap-8 mb-20">
+            
+            <div class="bg-white p-8 rounded-[2.5rem] shadow-lg hover:-translate-y-2 transition duration-300 group reveal border-2 border-transparent hover:border-green-400">
+                <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center text-4xl mb-6 text-green-600 group-hover:rotate-12 transition">🥕</div>
+                <h3 class="text-2xl font-bold mb-3 text-[#5A4635]">Zdrowa Kuchnia</h3>
+                <p class="text-gray-600 leading-relaxed text-sm">
+                    Współpracujemy z certyfikowanym cateringiem. Dużo warzyw, kasz i owoców. Masz alergika? Diety eliminacyjne to u nas standard.
+                </p>
+            </div>
+
+            <div class="bg-white p-8 rounded-[2.5rem] shadow-lg hover:-translate-y-2 transition duration-300 group reveal delay-100 border-2 border-transparent hover:border-red-400">
+                <div class="w-20 h-20 bg-red-100 rounded-full flex items-center justify-center text-4xl mb-6 text-red-500 group-hover:scale-110 transition">❤️</div>
+                <h3 class="text-2xl font-bold mb-3 text-[#5A4635]">Rodzicielstwo Bliskości</h3>
+                <p class="text-gray-600 leading-relaxed text-sm">
+                    Szanujemy emocje dziecka. Nie zmuszamy do jedzenia czy spania "na gwizdek". Tulić, wspierać i być obok – to nasza rola.
+                </p>
+            </div>
+
+            <div class="bg-white p-8 rounded-[2.5rem] shadow-lg hover:-translate-y-2 transition duration-300 group reveal delay-200 border-2 border-transparent hover:border-yellow-500">
+                <div class="w-20 h-20 bg-amber-100 rounded-full flex items-center justify-center text-4xl mb-6 text-amber-600 group-hover:-rotate-12 transition">🌳</div>
+                <h3 class="text-2xl font-bold mb-3 text-[#5A4635]">Własny Ogród</h3>
+                <p class="text-gray-600 leading-relaxed text-sm">
+                    Bezpieczny plac zabaw z dala od ulicy. Wychodzimy na dwór codziennie (jeśli nie ma ulewy). Brudne dziecko to szczęśliwe dziecko!
+                </p>
+            </div>
+        </div>
+
+        <div class="text-center mb-12 reveal">
+            <div class="inline-flex items-center gap-2 bg-white px-6 py-2 rounded-full shadow-sm text-[#5A4635] font-bold border border-[#5A4635]/10">
+                <i class="fa-solid fa-graduation-cap text-[#9CAF88]"></i> Pakiet Edukacyjny (w cenie czesnego)
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            
+            <div class="bg-white/80 backdrop-blur p-6 rounded-[2rem] text-center hover:bg-white hover:shadow-xl transition duration-300 reveal border border-white hover:border-blue-300">
+                <div class="text-5xl mb-4 animate-bounce" style="animation-duration: 3s;">🇬🇧</div>
+                <h4 class="text-lg font-bold text-[#5A4635] mb-1">Musical English</h4>
+                <p class="text-xs opacity-70">Śpiewamy i tańczymy po angielsku każdego dnia.</p>
+            </div>
+
+            <div class="bg-white/80 backdrop-blur p-6 rounded-[2rem] text-center hover:bg-white hover:shadow-xl transition duration-300 reveal delay-100 border border-white hover:border-purple-300">
+                <div class="text-5xl mb-4 animate-bounce" style="animation-duration: 3.5s;">🦉</div>
+                <h4 class="text-lg font-bold text-[#5A4635] mb-1">Logopedia</h4>
+                <p class="text-xs opacity-70">Gimnastyka buzi i języka. Profilaktyka wad wymowy.</p>
+            </div>
+
+            <div class="bg-white/80 backdrop-blur p-6 rounded-[2rem] text-center hover:bg-white hover:shadow-xl transition duration-300 reveal delay-200 border border-white hover:border-yellow-300">
+                <div class="text-5xl mb-4 animate-bounce" style="animation-duration: 4s;">🎨</div>
+                <h4 class="text-lg font-bold text-[#5A4635] mb-1">Sensoplastyka</h4>
+                <p class="text-xs opacity-70">Poznajemy świat dotykiem, zapachem i kolorami.</p>
+            </div>
+
+            <div class="bg-white/80 backdrop-blur p-6 rounded-[2rem] text-center hover:bg-white hover:shadow-xl transition duration-300 reveal delay-300 border border-white hover:border-pink-300">
+                <div class="text-5xl mb-4 animate-bounce" style="animation-duration: 2.5s;">🥁</div>
+                <h4 class="text-lg font-bold text-[#5A4635] mb-1">Rytmika</h4>
+                <p class="text-xs opacity-70">Gra na instrumentach i zabawy ruchowe przy muzyce.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+    <section id="grupy" class="py-20 px-6 bg-bajka-bg">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl font-semibold text-center mb-16 reveal">Nasze Grupy</h2>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-[2.5rem] shadow-lg hover:-translate-y-2 transition reveal"><div class="bg-[#F5E6D3] rounded-[2rem] p-8 h-full text-center"><div class="text-5xl mb-4">🐻</div><h3 class="text-2xl font-bold">Misie</h3><span class="text-xs font-bold opacity-60">6-18 m-cy</span></div></div>
+                <div class="bg-white p-6 rounded-[2.5rem] shadow-lg hover:-translate-y-2 transition reveal delay-100"><div class="bg-[#E1E8D9] rounded-[2rem] p-8 h-full text-center"><div class="text-5xl mb-4">🦖</div><h3 class="text-2xl font-bold text-bajka-green">Smoki</h3><span class="text-xs font-bold opacity-60">18-24 m-ce</span></div></div>
+                <div class="bg-white p-6 rounded-[2.5rem] shadow-lg hover:-translate-y-2 transition reveal delay-200"><div class="bg-[#F2DAC9] rounded-[2rem] p-8 h-full text-center"><div class="text-5xl mb-4">👑</div><h3 class="text-2xl font-bold text-bajka-accent">Królewny</h3><span class="text-xs font-bold opacity-60">24-36 m-cy</span></div></div>
+            </div>
+        </div>
+    </section>
+
+ <section id="plan" class="py-20 px-6 bg-white relative overflow-hidden">
+        <div class="max-w-3xl mx-auto">
+            <h2 class="text-4xl font-semibold text-center mb-12 reveal">Rozkład Jazdy 🕒</h2>
+            
+            <div class="relative border-l-4 border-dashed border-bajka-green/30 ml-6 md:ml-10 space-y-12">
+                
+                <div class="relative pl-8 md:pl-12 reveal">
+                    <div class="absolute -left-[11px] md:-left-[13px] bg-white p-1">
+                        <div class="w-4 h-4 bg-bajka-green rounded-full animate-pulse"></div>
+                    </div>
+                    <span class="text-bajka-green font-bold text-sm bg-bajka-green/10 px-3 py-1 rounded-full">07:00 - 08:30</span>
+                    <h3 class="text-xl font-bold mt-2">Zbiórka na peronie</h3>
+                    <p class="text-gray-600 text-sm">Schodzenie się dzieci, powitania, zabawy dowolne w kącikach zainteresowań.</p>
+                </div>
+
+                <div class="relative pl-8 md:pl-12 reveal">
+                    <div class="absolute -left-[14px] bg-white text-2xl top-0">🥣</div>
+                    <span class="text-bajka-brown font-bold text-sm bg-gray-100 px-3 py-1 rounded-full">08:30 - 09:00</span>
+                    <h3 class="text-xl font-bold mt-2">Ładowanie akumulatorów</h3>
+                    <p class="text-gray-600 text-sm">Pyszne śniadanko dające energię na cały dzień.</p>
+                </div>
+
+                <div class="relative pl-8 md:pl-12 reveal">
+                    <div class="absolute -left-[14px] bg-white text-2xl top-0">🎨</div>
+                    <span class="text-bajka-brown font-bold text-sm bg-gray-100 px-3 py-1 rounded-full">09:00 - 11:00</span>
+                    <h3 class="text-xl font-bold mt-2">Wyprawa w nieznane</h3>
+                    <p class="text-gray-600 text-sm">Zajęcia dydaktyczne, sensoryczne, plastyczne lub wyjście do ogrodu (zależnie od pogody).</p>
+                </div>
+
+                <div class="relative pl-8 md:pl-12 reveal">
+                    <div class="absolute -left-[14px] bg-white text-2xl top-0">🍲</div>
+                    <span class="text-bajka-brown font-bold text-sm bg-gray-100 px-3 py-1 rounded-full">11:30 - 12:00</span>
+                    <h3 class="text-xl font-bold mt-2">Obiad (Zupka)</h3>
+                    <p class="text-gray-600 text-sm">Pierwsze danie obiadowe.</p>
+                </div>
+
+                <div class="relative pl-8 md:pl-12 reveal">
+                    <div class="absolute -left-[14px] bg-white text-2xl top-0">💤</div>
+                    <span class="text-bajka-brown font-bold text-sm bg-gray-100 px-3 py-1 rounded-full">12:00 - 14:00</span>
+                    <h3 class="text-xl font-bold mt-2">Strefa ciszy</h3>
+                    <p class="text-gray-600 text-sm">Drzemka dla maluszków i odpoczynek dla starszaków.</p>
+                </div>
+                
+                 <div class="relative pl-8 md:pl-12 reveal">
+                    <div class="absolute -left-[14px] bg-white text-2xl top-0">🏠</div>
+                    <span class="text-bajka-brown font-bold text-sm bg-gray-100 px-3 py-1 rounded-full">14:30 - 17:00</span>
+                    <h3 class="text-xl font-bold mt-2">Powroty do bazy</h3>
+                    <p class="text-gray-600 text-sm">Drugie danie, podwieczorek, zabawy ruchowe i oczekiwanie na rodziców.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="galeria" class="py-20 px-6 bg-bajka-bg">
+        <div class="max-w-6xl mx-auto text-center mb-12 reveal"><h2 class="text-4xl font-semibold">Zajrzyj przez okno 👀</h2></div>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-6xl mx-auto">
+            <div class="col-span-2 row-span-2 rounded-[2rem] overflow-hidden shadow-md hover:shadow-xl transition reveal"><img src="https://placehold.co/600x600/E8B49C/white?text=Sala+Zabaw" class="w-full h-full object-cover"></div>
+            <div class="rounded-[1.5rem] overflow-hidden shadow-md reveal delay-100"><img src="https://placehold.co/300x300/9CAF88/white?text=Lazienka" class="w-full h-full object-cover"></div>
+            <div class="rounded-[1.5rem] overflow-hidden shadow-md reveal delay-100"><img src="https://placehold.co/300x300/5A4635/white?text=Sypialnia" class="w-full h-full object-cover"></div>
+            <div class="rounded-[1.5rem] overflow-hidden shadow-md reveal delay-200"><img src="https://placehold.co/300x300/FFF8E7/5A4635?text=Ogrod" class="w-full h-full object-cover"></div>
+            <div class="rounded-[1.5rem] overflow-hidden shadow-md reveal delay-200"><img src="https://placehold.co/300x300/E6E6E6/5A4635?text=Szatnia" class="w-full h-full object-cover"></div>
+        </div>
+    </section>
+
+<section id="cena" class="py-20 px-6 bg-white">
+    <div class="max-w-4xl mx-auto bg-[#FFF9F0] rounded-[3rem] p-8 md:p-12 shadow-xl border-4 border-white relative overflow-hidden">
+        
+        <div class="absolute top-0 right-0 text-[10rem] opacity-5 pointer-events-none">💰</div>
+
+        <div class="text-center mb-10 reveal">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4 text-[#5A4635]">Ile zapłacisz 🧮</h2>
+            <p class="opacity-70">Dzięki programowi "Aktywnie w Żłobku" (1500 zł) opieka jest tańsza niż myślisz!</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-12 items-center reveal">
+            
+            <div class="space-y-6">
+                <div class="flex justify-between items-center border-b border-[#5A4635]/10 pb-4">
+                    <span class="text-lg font-bold opacity-70">Standardowe Czesne</span>
+                    <span class="text-2xl font-bold text-[#5A4635]">1500 zł</span>
+                </div>
+                <div class="flex justify-between items-center border-b border-[#5A4635]/10 pb-4 text-green-600">
+                    <span class="text-lg font-bold flex items-center gap-2"><i class="fa-solid fa-circle-check"></i> Dofinansowanie ZUS</span>
+                    <span class="text-2xl font-bold">-1500 zł</span>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-md border-2 border-[#9CAF88] transform scale-105">
+                    <p class="text-sm text-center opacity-60 uppercase tracking-widest font-bold mb-2">Twój koszt miesięczny</p>
+                    <p class="text-5xl font-extrabold text-center text-[#9CAF88]">0 zł</p>
+                    <p class="text-xs text-center opacity-50 mt-2">+ stawka żywieniowa</p>
+                </div>
+            </div>
+
+            <div class="text-center md:text-left space-y-6">
+                <h3 class="text-2xl font-bold">Jak to działa? 🤔</h3>
+                <p class="text-sm leading-relaxed opacity-80">
+                    Od 1 października 2024 r. weszło w życie świadczenie "Aktywnie w żłobku". Przysługuje ono na każde dziecko uczęszczające do żłobka, <strong>bez względu na dochody rodziców</strong>.
+                </p>
+                <ul class="text-sm space-y-2">
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-[#9CAF88]"></i> My załatwiamy formalności po stronie żłobka.</li>
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-[#9CAF88]"></i> Ty składasz prosty wniosek do ZUS.</li>
+                </ul>
+                <a href="#kontakt" class="inline-block bg-[#5A4635] text-white px-8 py-3 rounded-xl font-bold shadow-lg hover:opacity-90 transition mt-4">
+                    Zapytaj o szczegóły
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<section class="py-20 px-6 bg-white relative overflow-hidden">
+    <div class="max-w-6xl mx-auto">
+        
+        <div class="grid md:grid-cols-2 gap-12 items-start">
+            
+            <div class="reveal">
+                <span class="text-[#9CAF88] font-bold tracking-widest uppercase text-sm">Strefa Wiedzy</span>
+                <h2 class="text-4xl font-bold mt-2 mb-8 text-[#5A4635]">Najczęstsze pytania 💡</h2>
+                
+                <div class="space-y-4">
+                    <details class="group bg-gray-50 rounded-[1.5rem] overflow-hidden transition-all duration-300 hover:bg-[#FFF9F0] border border-transparent hover:border-[#9CAF88]/30 open:bg-white open:shadow-lg open:ring-2 open:ring-[#9CAF88]/20">
+                        <summary class="flex justify-between items-center p-5 cursor-pointer font-bold text-[#5A4635] list-none">
+                            <span>🥗 Co z wyżywieniem i alergiami?</span>
+                            <span class="transition group-open:rotate-180 text-[#9CAF88] text-xl"><i class="fa-solid fa-circle-chevron-down"></i></span>
+                        </summary>
+                        <div class="px-5 pb-5 text-gray-600 leading-relaxed text-sm">
+                            Mamy sprawdzony catering dedykowany maluchom. Diety eliminacyjne (bezmleczna, bezglutenowa itp.) są u nas standardem i nie wymagają dopłat.
+                        </div>
+                    </details>
+
+                    <details class="group bg-gray-50 rounded-[1.5rem] overflow-hidden transition-all duration-300 hover:bg-[#FFF9F0] border border-transparent hover:border-[#9CAF88]/30 open:bg-white open:shadow-lg open:ring-2 open:ring-[#9CAF88]/20">
+                        <summary class="flex justify-between items-center p-5 cursor-pointer font-bold text-[#5A4635] list-none">
+                            <span>🤒 Jaka jest polityka chorobowa?</span>
+                            <span class="transition group-open:rotate-180 text-[#9CAF88] text-xl"><i class="fa-solid fa-circle-chevron-down"></i></span>
+                        </summary>
+                        <div class="px-5 pb-5 text-gray-600 leading-relaxed text-sm">
+                            Przyjmujemy tylko dzieci zdrowe (bez gorączki i kataru ropnego). Dzięki temu wszyscy chorują rzadziej. W razie nagłej gorączki natychmiast dzwonimy do rodzica.
+                        </div>
+                    </details>
+
+                    <details class="group bg-gray-50 rounded-[1.5rem] overflow-hidden transition-all duration-300 hover:bg-[#FFF9F0] border border-transparent hover:border-[#9CAF88]/30 open:bg-white open:shadow-lg open:ring-2 open:ring-[#9CAF88]/20">
+                        <summary class="flex justify-between items-center p-5 cursor-pointer font-bold text-[#5A4635] list-none">
+                            <span>⏰ W jakich godzinach działacie?</span>
+                            <span class="transition group-open:rotate-180 text-[#9CAF88] text-xl"><i class="fa-solid fa-circle-chevron-down"></i></span>
+                        </summary>
+                        <div class="px-5 pb-5 text-gray-600 leading-relaxed text-sm">
+                            Żłobek jest otwarty od 7:00 do 17:00. Dziecko można przyprowadzać i odbierać w dowolnym momencie, choć rekomendujemy obecność na zajęciach głównych (9:00-11:00).
+                        </div>
+                    </details>
+                </div>
+            </div>
+
+            <div class="reveal delay-200 relative">
+                <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 z-20">
+                     <div class="w-4 h-12 bg-gray-300 rounded-full border-2 border-white shadow-md"></div>
+                </div>
+
+                <div class="bg-[#9CAF88] rounded-[2.5rem] p-8 md:p-10 text-white shadow-2xl relative overflow-hidden group hover:-translate-y-1 transition duration-500">
+                    
+                    <div class="absolute top-0 right-0 w-64 h-64 bg-white opacity-10 rounded-full translate-x-1/3 -translate-y-1/3 group-hover:scale-110 transition duration-700"></div>
+                    
+                    <div class="relative z-10">
+                        <div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-bold mb-6 border border-white/30">
+                            <i class="fa-solid fa-star text-yellow-300"></i> Niezbędnik Rodzica
+                        </div>
+
+                        <h3 class="text-3xl font-bold mb-4 leading-tight">Stresujesz się adaptacją? 🧸</h3>
+                        <p class="opacity-90 mb-8 leading-relaxed">
+                            Spokojnie, pomożemy! Przygotowaliśmy dla Ciebie specjalną podstronę, gdzie znajdziesz:
+                        </p>
+
+                        <ul class="space-y-3 mb-8">
+                            <li class="flex items-center gap-3">
+                                <div class="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center"><i class="fa-solid fa-book-open"></i></div>
+                                <span class="font-bold">Darmowy E-book "Bez Płaczu"</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <div class="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center"><i class="fa-solid fa-list-check"></i></div>
+                                <span class="font-bold">Interaktywną listę wyprawki</span>
+                            </li>
+                        </ul>
+
+                        <a href="adaptacja.html" class="block w-full bg-white text-[#5A4635] text-center py-4 rounded-2xl font-bold text-lg hover:bg-[#FFF9F0] transition shadow-lg">
+                            Przejdź do Poradnika <i class="fa-solid fa-arrow-right ml-2"></i>
+                        </a>
+                        
+                        <p class="text-center text-xs opacity-60 mt-4">Kliknij, aby pobrać materiały za darmo</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+
+    <footer id="kontakt" class="bg-bajka-green text-white py-20 relative overflow-hidden">
+        <div class="max-w-6xl mx-auto px-6 relative z-10 grid md:grid-cols-2 gap-16">
+            <div class="reveal">
+                <h2 class="text-4xl font-bold mb-6">Napisz do nas!</h2>
+                <p class="mb-8 text-white/90">Rekrutacja na luty trwa.</p>
+                <div class="space-y-4 text-lg">
+                    <p><i class="fa-solid fa-phone mr-2"></i> +48 000 000 000</p>
+                    <p><i class="fa-solid fa-envelope mr-2"></i> kontakt@przystanekbajka.pl</p>
+                    <p><i class="fa-solid fa-location-dot mr-2"></i> ul. Bajkowa 5</p>
+                </div>
+            </div>
+            <div class="bg-white text-bajka-brown p-8 rounded-[2rem] shadow-xl reveal delay-200">
+                <form id="contactForm" class="space-y-4">
+                    <input type="text" name="name" required class="w-full bg-gray-100 rounded-xl px-4 py-3" placeholder="Imię Rodzica">
+                    <input type="text" name="age" class="w-full bg-gray-100 rounded-xl px-4 py-3" placeholder="Wiek dziecka">
+                    <textarea rows="3" name="message" required class="w-full bg-gray-100 rounded-xl px-4 py-3" placeholder="Twoja wiadomość"></textarea>
+                    <button class="w-full bg-bajka-brown text-white font-bold py-4 rounded-xl hover:bg-opacity-90 transition">Wyślij 🚀</button>
+                </form>
+            </div>
+        </div>
+    </footer>
+
+    <div id="lightbox" class="fixed inset-0 z-[100] bg-black/90 hidden flex items-center justify-center p-4 backdrop-blur-sm opacity-0 transition-opacity"><img id="lightbox-img" src="" class="max-h-[90vh] rounded-2xl"><button id="lightbox-close" class="absolute top-6 right-6 text-white text-4xl">&times;</button></div>
+    <div id="cookie-banner" class="fixed bottom-0 w-full bg-white p-4 shadow-[0_-5px_20px_rgba(0,0,0,0.1)] z-50 translate-y-full transition-transform flex justify-center gap-4 items-center flex-col sm:flex-row"><p class="text-sm">🍪 Używamy ciasteczek!</p><button onclick="acceptCookies()" class="bg-bajka-green text-white px-4 py-2 rounded-xl font-bold text-sm">OK</button></div>
+
+    <script>
+        // Navbar Sticky
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => { navbar.classList.toggle('shadow-md', window.scrollY > 50); navbar.classList.toggle('py-2', window.scrollY > 50); navbar.classList.toggle('py-4', window.scrollY <= 50); });
+
+        // Scroll Reveal
+        const revealOnScroll = () => { document.querySelectorAll('.reveal').forEach(el => { if(el.getBoundingClientRect().top < window.innerHeight - 100) el.classList.add('active'); }); };
+        window.addEventListener('scroll', revealOnScroll); revealOnScroll();
+
+        // Lightbox
+        const lightbox = document.getElementById('lightbox'), lbImg = document.getElementById('lightbox-img');
+        document.querySelectorAll('#galeria img').forEach(img => { img.addEventListener('click', () => { lightbox.classList.remove('hidden'); setTimeout(()=>lightbox.classList.remove('opacity-0'),10); lbImg.src = img.src; }); });
+        document.getElementById('lightbox-close').addEventListener('click', () => { lightbox.classList.add('opacity-0'); setTimeout(()=>lightbox.classList.add('hidden'),300); });
+
+        // Formularz PHP
+        const form = document.getElementById('contactForm');
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = form.querySelector('button'); const oldText = btn.innerText;
+            btn.innerText = 'Wysyłanie...'; btn.disabled = true;
+            try {
+                const res = await fetch('contact.php', { method: 'POST', body: new FormData(form) });
+                if(res.ok) { btn.innerText = 'Wysłano! ✅'; btn.classList.replace('bg-bajka-brown','bg-green-600'); form.reset(); }
+                else throw new Error();
+            } catch { btn.innerText = 'Błąd ❌'; btn.classList.replace('bg-bajka-brown','bg-red-500'); }
+            setTimeout(() => { btn.innerText = oldText; btn.classList.value = 'w-full bg-bajka-brown text-white font-bold py-4 rounded-xl hover:bg-opacity-90 transition'; btn.disabled = false; }, 4000);
+        });
+
+        // Cookies
+        if(!localStorage.getItem('c')) setTimeout(()=>document.getElementById('cookie-banner').classList.remove('translate-y-full'), 2000);
+        function acceptCookies(){ document.getElementById('cookie-banner').classList.add('translate-y-full'); localStorage.setItem('c','1'); }
+    </script>
+</body>
+</html>

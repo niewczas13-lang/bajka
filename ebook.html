@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="shortcut icon" href="favicon.ico">
+
+<meta name="theme-color" content="#9CAF88">
+<meta name="msapplication-navbutton-color" content="#9CAF88">
+<meta name="apple-mobile-web-app-status-bar-style" content="#9CAF88">
+    <meta charset="UTF-8">
+    <title>E-book: Mały Odkrywca - Przystanek Bajka</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'bajka-bg': '#FFF9F0',
+                        'bajka-brown': '#5A4635',
+                        'bajka-green': '#9CAF88',
+                        'bajka-accent': '#E8B49C',
+                    },
+                    fontFamily: { 'sans': ['"Baloo 2"', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* STYLE SPECJALNE DO DRUKU / PDF */
+        @page {
+            size: A4;
+            margin: 0;
+        }
+        body {
+            background: #555; /* Tło przeglądarki (szare) */
+            margin: 0;
+            print-color-adjust: exact;
+            -webkit-print-color-adjust: exact;
+        }
+        .page {
+            background: white;
+            width: 210mm;
+            height: 297mm;
+            display: block;
+            margin: 20px auto;
+            padding: 0;
+            box-shadow: 0 0 15px rgba(0,0,0,0.3);
+            position: relative;
+            overflow: hidden;
+            page-break-after: always; /* Wymusza nową stronę w PDF */
+        }
+        
+        /* Ukrywanie przycisków w PDFie */
+        @media print {
+            body { background: none; }
+            .page { margin: 0; box-shadow: none; }
+            .no-print { display: none !important; }
+        }
+
+        /* Ozdobne tła */
+        .bg-pattern {
+            background-image: radial-gradient(#9CAF88 1px, transparent 1px);
+            background-size: 20px 20px;
+            /* opacity: 0.3;
+        }
+        .blob {
+            position: absolute;
+            filter: blur(40px);
+            z-index: 0;
+        }
+    </style>
+</head>
+<body class="font-sans text-bajka-brown">
+
+    <div class="fixed top-0 left-0 w-full bg-bajka-brown text-white p-4 text-center z-50 shadow-xl no-print flex justify-center items-center gap-4">
+        <p>To jest podgląd E-booka.</p>
+        <button onclick="window.print()" class="bg-bajka-green hover:bg-white hover:text-bajka-green text-white px-6 py-2 rounded-xl font-bold transition">
+            <i class="fa-solid fa-download mr-2"></i> Zapisz jako PDF
+        </button>
+    </div>
+    <div class="h-20 no-print"></div> <div class="page bg-bajka-bg flex flex-col items-center justify-center text-center relative">
+        <div class="blob bg-green-200 w-96 h-96 rounded-full top-0 left-0 opacity-50"></div>
+        <div class="blob bg-orange-200 w-96 h-96 rounded-full bottom-0 right-0 opacity-50"></div>
+
+        <div class="relative z-10 p-12">
+            <div class="uppercase tracking-[0.3em] text-bajka-green font-bold mb-8">Poradnik dla Rodziców</div>
+            
+            <img src="logo.jpg" class="w-48 mx-auto mb-8 rounded-3xl shadow-lg" alt="Logo Przystanek Bajka">
+            
+            <h1 class="text-7xl font-extrabold leading-tight mb-6 text-bajka-brown">
+                Mały Odkrywca <br> 
+                <span class="text-bajka-green">wyrusza w świat</span>
+            </h1>
+            
+            <div class="w-24 h-2 bg-bajka-brown mx-auto mb-6 rounded-full"></div>
+            
+            <p class="text-2xl opacity-80 mb-12">
+                Przewodnik po łagodnej adaptacji <br> w żłobku "Przystanek Bajka"
+            </p>
+
+            <img src="https://placehold.co/600x400/E8B49C/white?text=Szczesliwe+Dziecko" class="rounded-[3rem] shadow-2xl border-4 border-white mx-auto transform rotate-2 w-3/4">
+        </div>
+        
+        <div class="absolute bottom-8 text-sm opacity-50 font-bold">Wydanie I - 2025</div>
+    </div>
+
+    <div class="page p-16 flex flex-col justify-center relative">
+        <div class="absolute top-0 left-0 w-full h-4 bg-bajka-green"></div>
+        
+        <h2 class="text-4xl font-bold mb-8 text-bajka-green">Drodzy Rodzice! 👋</h2>
+        
+        <div class="text-xl leading-relaxed space-y-6 text-justify opacity-90">
+            <p>
+                Decyzja o posłaniu dziecka do żłobka to jeden z pierwszych, wielkich kroków milowych w życiu Waszej rodziny. Wiemy, że w Waszych głowach kłębi się teraz mnóstwo pytań: <em>Czy sobie poradzi? Czy będzie płakać? Czy ciocie odpowiednio się nim zaopiekują?</em>
+            </p>
+            <p>
+                To, co czujecie – lęk miesza się z ekscytacją – jest zupełnie naturalne.
+            </p>
+            <p class="bg-orange-50 p-6 rounded-2xl border-l-8 border-bajka-accent font-bold italic">
+                "Ten krótki przewodnik powstał po to, by Was uspokoić i wyposażyć w konkretne narzędzia. W Przystanku Bajka wierzymy, że adaptacja nie musi być traumą."
+            </p>
+            <p>
+                Pamiętajcie: nie jesteście w tym sami. Od teraz gramy w jednej drużynie. Rozsiądźcie się wygodnie. Ruszamy!
+            </p>
+        </div>
+
+        <div class="mt-12 flex items-center gap-4">
+            <img src="https://placehold.co/100x100/5A4635/white?text=Ciocia" class="rounded-full w-20 h-20 border-4 border-white shadow-md">
+            <div>
+                <p class="font-bold text-xl">Zespół Przystanku Bajka</p>
+                <p class="text-sm opacity-60">Wasze Ciocie</p>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-8 right-8 font-bold opacity-30">02</div>
+    </div>
+
+    <div class="page p-16 relative">
+        <div class="absolute top-0 right-0 w-32 h-32 bg-bajka-green rounded-bl-full opacity-20"></div>
+        
+        <h2 class="text-4xl font-bold mb-8 flex items-center gap-3">
+            <span class="bg-bajka-green text-white w-12 h-12 flex items-center justify-center rounded-xl text-2xl">1</span>
+            Czym jest adaptacja?
+        </h2>
+
+        <p class="text-xl mb-8 leading-relaxed">
+            Adaptacja to proces. To nie jest wydarzenie, które dzieje się w jeden dzień. To czas, którego Wasze dziecko potrzebuje, aby:
+        </p>
+
+        <div class="grid grid-cols-1 gap-6 mb-12">
+            <div class="bg-green-50 p-6 rounded-2xl flex items-center gap-4">
+                <i class="fa-solid fa-shield-heart text-3xl text-bajka-green"></i>
+                <span class="text-xl font-bold">Poczuć się bezpiecznie w nowym miejscu.</span>
+            </div>
+            <div class="bg-orange-50 p-6 rounded-2xl flex items-center gap-4">
+                <i class="fa-solid fa-hands-holding-child text-3xl text-bajka-accent"></i>
+                <span class="text-xl font-bold">Zaufać nowym opiekunom.</span>
+            </div>
+            <div class="bg-blue-50 p-6 rounded-2xl flex items-center gap-4">
+                <i class="fa-solid fa-house-user text-3xl text-blue-400"></i>
+                <span class="text-xl font-bold">Nauczyć się, że rodzic zawsze wraca.</span>
+            </div>
+        </div>
+
+        <h3 class="text-2xl font-bold mb-4 text-bajka-green">Ile to trwa? ⏳</h3>
+        <p class="text-lg mb-6">
+            Każde dziecko jest inne. Jedne maluchy wchodzą do sali pewnym krokiem po 3 dniach, inne potrzebują 3-4 tygodni. Oba scenariusze są normą! Nie porównuj swojego dziecka do innych.
+        </p>
+
+        <img src="https://placehold.co/600x300/E8B49C/white?text=Zabawa+Dzieci" class="w-full rounded-3xl shadow-lg object-cover h-64">
+
+        <div class="absolute bottom-8 right-8 font-bold opacity-30">03</div>
+    </div>
+
+    <div class="page p-16 relative bg-pattern">
+        <h2 class="text-4xl font-bold mb-8 flex items-center gap-3">
+            <span class="bg-bajka-brown text-white w-12 h-12 flex items-center justify-center rounded-xl text-2xl">2</span>
+            Misja: Dom 🏠
+        </h2>
+        <p class="text-xl mb-8">Zanim pierwszy raz przekroczycie próg żłobka, możecie zrobić wiele w domu.</p>
+
+        <div class="space-y-8">
+            <div class="bg-white p-6 rounded-3xl shadow-sm border-l-8 border-bajka-green">
+                <h3 class="text-2xl font-bold mb-2 text-bajka-green">1. Trening samodzielności</h3>
+                <p class="opacity-80">Jeśli maluch potrafi sam chwycić łyżkę lub napić się z kubeczka – będzie czuł się pewniej. Nie stresujcie się jednak, jeśli tego nie umie – po to tu jesteśmy!</p>
+            </div>
+
+            <div class="bg-white p-6 rounded-3xl shadow-sm border-l-8 border-bajka-accent">
+                <h3 class="text-2xl font-bold mb-2 text-bajka-accent">2. Rytm dnia</h3>
+                <p class="opacity-80 mb-2">Zbliż domowy zegar do naszego:</p>
+                <ul class="list-disc list-inside font-bold">
+                    <li>Śniadanie ok. 8:30</li>
+                    <li>Drzemka ok. 12:00</li>
+                </ul>
+            </div>
+
+            <div class="bg-white p-6 rounded-3xl shadow-sm border-l-8 border-blue-400">
+                <h3 class="text-2xl font-bold mb-2 text-blue-400">3. Zabawa w "A kuku!"</h3>
+                <p class="opacity-80">To prosta, ale potężna zabawa. Uczy ona schematu: <strong>nie ma mamy -> mama wraca</strong>. To buduje fundament zaufania.</p>
+            </div>
+        </div>
+
+        <div class="absolute bottom-8 right-8 font-bold opacity-30">04</div>
+    </div>
+
+    <div class="page p-16 relative flex flex-col justify-center text-center bg-bajka-brown text-white">
+        <div class="text-[10rem] opacity-10 absolute top-10 left-10">❤️</div>
+        
+        <h2 class="text-5xl font-bold mb-8 relative z-10">Wasze emocje są kluczem 🔑</h2>
+        
+        <p class="text-2xl leading-relaxed opacity-90 mb-12 relative z-10">
+            Dzieci są jak małe radary. Wyczuwają Wasz niepokój szybciej, niż myślicie. <br><br>
+            Jeśli mama ma łzy w oczach, komunikat dla dziecka jest prosty: <br>
+            <em>"To miejsce jest niebezpieczne, skoro mama się boi!"</em>
+        </p>
+
+        <div class="bg-white text-bajka-brown p-8 rounded-3xl shadow-2xl relative z-10 transform rotate-1">
+            <h3 class="text-3xl font-bold mb-4 text-bajka-green">Złota Zasada:</h3>
+            <p class="text-xl font-bold">
+                Bądź "Bezpieczną Bazą". <br>
+                Nawet jeśli pęka Ci serce – przy dziecku uśmiechaj się i bądź pewny siebie.
+            </p>
+        </div>
+
+        <div class="absolute bottom-8 right-8 font-bold opacity-30">05</div>
+    </div>
+
+    <div class="page p-16 relative">
+        <h2 class="text-4xl font-bold mb-10">Sztuka Pożegnania 👋</h2>
+
+        <div class="grid grid-cols-2 gap-8 h-3/4">
+            <div class="bg-green-50 p-8 rounded-3xl border-2 border-green-200">
+                <h3 class="text-3xl font-bold text-green-600 mb-6 flex items-center gap-2"><i class="fa-solid fa-circle-check"></i> RÓB TO:</h3>
+                <ul class="space-y-6 text-lg">
+                    <li class="flex gap-3"><i class="fa-solid fa-check mt-1 text-green-500"></i> <span><strong>Pożegnaj się krótko.</strong> Przytul, buziak i... wyjdź.</span></li>
+                    <li class="flex gap-3"><i class="fa-solid fa-check mt-1 text-green-500"></i> <span><strong>Określ czas.</strong> "Wrócę jak zjesz zupkę".</span></li>
+                    <li class="flex gap-3"><i class="fa-solid fa-check mt-1 text-green-500"></i> <span><strong>Dotrzymuj słowa.</strong> Bądź punktualnie.</span></li>
+                </ul>
+            </div>
+
+            <div class="bg-red-50 p-8 rounded-3xl border-2 border-red-200">
+                <h3 class="text-3xl font-bold text-red-500 mb-6 flex items-center gap-2"><i class="fa-solid fa-circle-xmark"></i> NIE RÓB:</h3>
+                <ul class="space-y-6 text-lg">
+                    <li class="flex gap-3"><i class="fa-solid fa-xmark mt-1 text-red-400"></i> <span><strong>Nie uciekaj bez słowa!</strong> Dziecko wpadnie w panikę.</span></li>
+                    <li class="flex gap-3"><i class="fa-solid fa-xmark mt-1 text-red-400"></i> <span><strong>Nie pytaj o zgodę.</strong> "Mogę już iść?" – to Ty decydujesz.</span></li>
+                    <li class="flex gap-3"><i class="fa-solid fa-xmark mt-1 text-red-400"></i> <span><strong>Nie wracaj, gdy płacze.</strong> To tylko przedłuża rozstanie.</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="absolute bottom-8 right-8 font-bold opacity-30">06</div>
+    </div>
+
+    <div class="page p-16 relative">
+        <div class="absolute top-0 right-0 w-64 h-64 bg-blue-50 rounded-full blur-3xl"></div>
+        
+        <h2 class="text-4xl font-bold mb-6 text-bajka-brown">Płacz i Kryzysy 😢</h2>
+        <p class="text-xl mb-8">Czy płacz jest normalny? <strong>TAK.</strong> Płacz to komunikat: <em>"Jesteście dla mnie ważni i będę tęsknić"</em>.</p>
+
+        <div class="space-y-8">
+            <div class="flex gap-6 items-start">
+                <div class="bg-bajka-green text-white text-2xl font-bold w-12 h-12 flex-shrink-0 flex items-center justify-center rounded-full">1</div>
+                <div>
+                    <h3 class="text-2xl font-bold mb-2">Kryzys 3. tygodnia</h3>
+                    <p class="opacity-80">Początek bywa super (nowość!), a po 3 tygodniach przychodzi bunt. To normalne. Przetrwamy to rutyną.</p>
+                </div>
+            </div>
+
+            <div class="flex gap-6 items-start">
+                <div class="bg-bajka-accent text-white text-2xl font-bold w-12 h-12 flex-shrink-0 flex items-center justify-center rounded-full">2</div>
+                <div>
+                    <h3 class="text-2xl font-bold mb-2">Regres w domu</h3>
+                    <p class="opacity-80">Dziecko może w domu gorzej spać lub chcieć na rączki. Musi "odreagować" dzień. Dajcie mu dużo miłości.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-12 p-6 bg-gray-100 rounded-2xl text-center italic text-gray-600">
+            "Często dziecko płacze tylko w szatni, a 5 minut po wejściu na salę bawi się w najlepsze!"
+        </div>
+
+        <div class="absolute bottom-8 right-8 font-bold opacity-30">07</div>
+    </div>
+
+    <div class="page p-16 relative bg-bajka-bg">
+        <div class="border-4 border-dashed border-bajka-brown rounded-[3rem] h-full p-12 relative">
+            <div class="absolute -top-6 left-1/2 transform -translate-x-1/2 w-16 h-16 bg-gray-200 rounded-full border-4 border-white shadow-md"></div>
+
+            <h2 class="text-4xl font-bold mb-10 text-center">Co spakować do plecaka? 🎒</h2>
+            
+            <ul class="space-y-6 text-xl">
+                <li class="flex items-center gap-4">
+                    <i class="fa-regular fa-square-check text-3xl text-bajka-green"></i>
+                    <span><strong>Ubranka na zmianę (3 kpl.)</strong> <br><span class="text-sm opacity-60">Body, spodenki, skarpetki. Wygodne!</span></span>
+                </li>
+                <li class="flex items-center gap-4">
+                    <i class="fa-regular fa-square-check text-3xl text-bajka-green"></i>
+                    <span><strong>Kapcie</strong> <br><span class="text-sm opacity-60">Na rzepy, sztywna pięta.</span></span>
+                </li>
+                <li class="flex items-center gap-4">
+                    <i class="fa-regular fa-square-check text-3xl text-bajka-green"></i>
+                    <span><strong>Bidon</strong> <br><span class="text-sm opacity-60">Podpisany imieniem.</span></span>
+                </li>
+                <li class="flex items-center gap-4">
+                    <i class="fa-regular fa-square-check text-3xl text-bajka-green"></i>
+                    <span><strong>Pieluchy i chusteczki</strong> <br><span class="text-sm opacity-60">Zapas na start.</span></span>
+                </li>
+                <li class="bg-white p-4 rounded-xl shadow-sm flex items-center gap-4 border-l-4 border-bajka-accent">
+                    <i class="fa-solid fa-heart text-3xl text-bajka-accent"></i>
+                    <span><strong>Ukochana przytulanka</strong> <br><span class="text-sm opacity-60">Absolutnie konieczna do snu!</span></span>
+                </li>
+            </ul>
+        </div>
+        <div class="absolute bottom-8 right-8 font-bold opacity-30">08</div>
+    </div>
+
+    <div class="page p-16 flex items-center">
+        <div>
+            <h2 class="text-4xl font-bold mb-8">Gramy do jednej bramki ⚽</h2>
+            <p class="text-xl mb-10">Zaufanie do kadry to fundament. Ciocie są po to, by Wam pomóc.</p>
+
+            <div class="grid grid-cols-3 gap-6 text-center">
+                <div class="bg-white p-6 rounded-3xl shadow-lg">
+                    <div class="text-4xl mb-4">❓</div>
+                    <h3 class="font-bold text-xl mb-2">Pytaj</h3>
+                    <p class="text-sm">Zawsze opowiemy, jak minął dzień.</p>
+                </div>
+                <div class="bg-white p-6 rounded-3xl shadow-lg">
+                    <div class="text-4xl mb-4">🗣️</div>
+                    <h3 class="font-bold text-xl mb-2">Mów</h3>
+                    <p class="text-sm">Powiedz nam, jeśli dziecko źle spało.</p>
+                </div>
+                <div class="bg-white p-6 rounded-3xl shadow-lg">
+                    <div class="text-4xl mb-4">🤝</div>
+                    <h3 class="font-bold text-xl mb-2">Bądź szczery</h3>
+                    <p class="text-sm">Nie ukrywaj podania leków czy gorszego dnia.</p>
+                </div>
+            </div>
+        </div>
+        <div class="absolute bottom-8 right-8 font-bold opacity-30">09</div>
+    </div>
+
+    <div class="page bg-bajka-green text-white flex flex-col items-center justify-center text-center relative">
+        <div class="blob bg-white w-96 h-96 rounded-full top-0 right-0 opacity-10"></div>
+        
+        <div class="relative z-10 p-12">
+            <h2 class="text-5xl font-bold mb-8">Do zobaczenia! 🚌</h2>
+            <p class="text-2xl opacity-90 mb-12">
+                Adaptacja to góra, na którą wejdziemy razem. Widok ze szczytu – uśmiechnięty maluch biegnący do zabawy – jest tego wart.
+            </p>
+
+            <div class="bg-white text-bajka-brown p-10 rounded-[3rem] shadow-2xl w-full max-w-lg mx-auto">
+                <p class="uppercase tracking-widest text-sm font-bold mb-6 text-bajka-green">Masz pytania?</p>
+                
+                <div class="space-y-4 text-xl font-bold">
+                    <p><i class="fa-solid fa-phone mr-2 text-bajka-accent"></i> +48 000 000 000</p>
+                    <p><i class="fa-solid fa-envelope mr-2 text-bajka-accent"></i> kontakt@przystanekbajka.pl</p>
+                    <p><i class="fa-solid fa-globe mr-2 text-bajka-accent"></i> www.przystanekbajka.pl</p>
+                </div>
+            </div>
+            
+            <div class="mt-16 opacity-60 font-bold text-sm">
+                &copy; 2025 Przystanek Bajka
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

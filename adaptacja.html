@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pl" class="scroll-smooth">
+<head>
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="shortcut icon" href="favicon.ico">
+
+<meta name="theme-color" content="#9CAF88">
+<meta name="msapplication-navbutton-color" content="#9CAF88">
+<meta name="apple-mobile-web-app-status-bar-style" content="#9CAF88">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adaptacja i Wyprawka - Przystanek Bajka</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'bajka-bg': '#FFF9F0',
+                        'bajka-brown': '#5A4635',
+                        'bajka-green': '#9CAF88',
+                        'bajka-accent': '#E8B49C',
+                    },
+                    fontFamily: { 'sans': ['"Baloo 2"', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-bajka-bg text-bajka-brown font-sans">
+
+    <nav class="p-6 flex justify-between items-center max-w-6xl mx-auto">
+        <a href="index.html" class="flex items-center gap-2 font-bold text-xl hover:text-bajka-green transition">
+            <i class="fa-solid fa-arrow-left"></i> Powrót na Główną
+        </a>
+        <div class="hidden md:block font-bold opacity-50">Poradnik Rodzica 📘</div>
+    </nav>
+
+    <header class="text-center py-12 px-6 max-w-4xl mx-auto">
+        <span class="text-bajka-green font-bold tracking-widest uppercase text-sm">Bez stresu, bez łez</span>
+        <h1 class="text-4xl md:text-5xl font-bold mt-2 mb-6 leading-tight">
+            Wspólnie przygotujmy się do <br> <span class="text-bajka-green">wielkiej przygody!</span>
+        </h1>
+        <p class="text-lg opacity-70">
+            Adaptacja to proces. Wiemy, jak go przejść łagodnie. Przygotowaliśmy dla Ciebie komplet materiałów.
+        </p>
+    </header>
+
+    <section class="py-12 px-6">
+        <div class="max-w-5xl mx-auto bg-white rounded-[3rem] p-8 md:p-16 shadow-xl relative overflow-hidden flex flex-col md:flex-row items-center gap-12 border-4 border-white">
+            
+            <div class="absolute top-0 right-0 w-64 h-64 bg-bajka-accent/20 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
+
+            <div class="md:w-1/2 relative group cursor-pointer">
+                <div class="aspect-[3/4] bg-bajka-brown text-white rounded-r-2xl rounded-l-md shadow-2xl flexflex-col items-center justify-center p-8 text-center transform group-hover:-rotate-2 transition duration-500 relative z-10 border-l-8 border-black/20">
+                    <div class="border-2 border-white/30 p-4 h-full flex flex-col justify-center items-center rounded-lg">
+                        <i class="fa-solid fa-book-open-reader text-6xl mb-4 opacity-80"></i>
+                        <h3 class="text-2xl font-bold mb-2">Żłobek bez Płaczu</h3>
+                        <p class="text-sm opacity-70">Poradnik adaptacyjny dla Rodziców</p>
+                        <div class="mt-8 text-xs uppercase tracking-widest opacity-50">Przystanek Bajka</div>
+                    </div>
+                </div>
+                <div class="absolute -bottom-4 left-4 w-full h-4 bg-black/20 blur-lg rounded-[50%]"></div>
+            </div>
+
+            <div class="md:w-1/2 space-y-6 relative z-10">
+                <h2 class="text-3xl font-bold">Pobierz darmowy poradnik 🎁</h2>
+                <p class="opacity-80 leading-relaxed">
+                    Zebraliśmy nasze wieloletnie doświadczenie w jeden krótki PDF. Dowiesz się z niego:
+                </p>
+                <ul class="space-y-3">
+                    <li class="flex items-center gap-3"><i class="fa-solid fa-check text-bajka-green bg-green-100 p-1 rounded-full text-xs"></i> Jak pożegnać się rano bez dramatu?</li>
+                    <li class="flex items-center gap-3"><i class="fa-solid fa-check text-bajka-green bg-green-100 p-1 rounded-full text-xs"></i> Co mówić dziecku o żłobku?</li>
+                    <li class="flex items-center gap-3"><i class="fa-solid fa-check text-bajka-green bg-green-100 p-1 rounded-full text-xs"></i> Jak budować zaufanie do "cioci"?</li>
+                </ul>
+                
+                <a href="ebook.html" class="inline-flex items-center gap-3 bg-bajka-brown text-white px-8 py-4 rounded-2xl font-bold text-lg shadow-lg hover:bg-opacity-90 transition hover:-translate-y-1 mt-4">
+                    <i class="fa-solid fa-download"></i> Pobierz E-book (PDF)
+                </a>
+                <p class="text-xs opacity-50 mt-2">*Plik jest bezpieczny i waży tylko 2MB.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 px-6">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold mb-4">Twój niezbędnik 🎒</h2>
+                <p class="opacity-70">Klikaj na elementy listy, aby je skompletować przed pierwszym dniem.</p>
+            </div>
+
+            <div class="bg-[#FFF9F0] p-8 md:p-12 rounded-[2.5rem] border-4 border-dashed border-bajka-brown/20 shadow-lg relative">
+                <div class="absolute -top-6 left-1/2 transform -translate-x-1/2 w-12 h-12 bg-gray-300 rounded-full border-4 border-white shadow-md"></div>
+
+                <ul class="space-y-4" id="wyprawka-list">
+                    <li onclick="toggleItem(this)" class="bg-white p-4 rounded-2xl cursor-pointer flex items-center gap-4 shadow-sm hover:shadow-md transition group select-none border-2 border-transparent hover:border-bajka-green">
+                        <div class="check-box w-8 h-8 border-2 border-bajka-green rounded-full flex items-center justify-center text-white transition group-hover:bg-bajka-green/20">
+                            <i class="fa-solid fa-check opacity-0 transition"></i>
+                        </div>
+                        <div>
+                            <span class="font-bold text-lg block">Kapcie na rzepy</span>
+                            <span class="text-xs opacity-60">Sztywna pięta, łatwe zakładanie.</span>
+                        </div>
+                    </li>
+
+                    <li onclick="toggleItem(this)" class="bg-white p-4 rounded-2xl cursor-pointer flex items-center gap-4 shadow-sm hover:shadow-md transition group select-none border-2 border-transparent hover:border-bajka-green">
+                        <div class="check-box w-8 h-8 border-2 border-bajka-green rounded-full flex items-center justify-center text-white transition group-hover:bg-bajka-green/20">
+                            <i class="fa-solid fa-check opacity-0 transition"></i>
+                        </div>
+                        <div>
+                            <span class="font-bold text-lg block">Bidon na wodę</span>
+                            <span class="text-xs opacity-60">Podpisany imieniem.</span>
+                        </div>
+                    </li>
+
+                    <li onclick="toggleItem(this)" class="bg-white p-4 rounded-2xl cursor-pointer flex items-center gap-4 shadow-sm hover:shadow-md transition group select-none border-2 border-transparent hover:border-bajka-green">
+                        <div class="check-box w-8 h-8 border-2 border-bajka-green rounded-full flex items-center justify-center text-white transition group-hover:bg-bajka-green/20">
+                            <i class="fa-solid fa-check opacity-0 transition"></i>
+                        </div>
+                        <div>
+                            <span class="font-bold text-lg block">Ubranka na zmianę (2 kpl.)</span>
+                            <span class="text-xs opacity-60">Body, spodenki, skarpetki w worku.</span>
+                        </div>
+                    </li>
+                    
+                    <li onclick="toggleItem(this)" class="bg-white p-4 rounded-2xl cursor-pointer flex items-center gap-4 shadow-sm hover:shadow-md transition group select-none border-2 border-transparent hover:border-bajka-green">
+                        <div class="check-box w-8 h-8 border-2 border-bajka-green rounded-full flex items-center justify-center text-white transition group-hover:bg-bajka-green/20">
+                            <i class="fa-solid fa-check opacity-0 transition"></i>
+                        </div>
+                        <div>
+                            <span class="font-bold text-lg block">Ukochana przytulanka</span>
+                            <span class="text-xs opacity-60">Niezbędna podczas drzemki!</span>
+                        </div>
+                    </li>
+
+                    <li onclick="toggleItem(this)" class="bg-white p-4 rounded-2xl cursor-pointer flex items-center gap-4 shadow-sm hover:shadow-md transition group select-none border-2 border-transparent hover:border-bajka-green">
+                        <div class="check-box w-8 h-8 border-2 border-bajka-green rounded-full flex items-center justify-center text-white transition group-hover:bg-bajka-green/20">
+                            <i class="fa-solid fa-check opacity-0 transition"></i>
+                        </div>
+                        <div>
+                            <span class="font-bold text-lg block">Pieluchy i chusteczki</span>
+                            <span class="text-xs opacity-60">Paczka na start.</span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-bajka-green text-white text-center py-8 mt-12">
+        <p class="opacity-80">&copy; 2025 Przystanek Bajka. Do zobaczenia w żłobku!</p>
+    </footer>
+
+    <script>
+        function toggleItem(element) {
+            const checkbox = element.querySelector('.check-box');
+            const icon = checkbox.querySelector('i');
+            const textBlock = element.querySelector('div:last-child'); // Kontener tekstu
+
+            if (textBlock.classList.contains('opacity-40')) {
+                // Odznaczanie
+                textBlock.classList.remove('opacity-40', 'line-through');
+                checkbox.classList.remove('bg-bajka-green');
+                icon.classList.add('opacity-0');
+                element.classList.remove('bg-green-50');
+                element.classList.add('bg-white');
+            } else {
+                // Zaznaczanie
+                textBlock.classList.add('opacity-40', 'line-through');
+                checkbox.classList.add('bg-bajka-green');
+                icon.classList.remove('opacity-0');
+                element.classList.remove('bg-white');
+                element.classList.add('bg-green-50');
+            }
+        }
+    </script>
+
+</body>
+</html>
